@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALPHA Wildlife Gallery — Immersive Fine Art Photography</title>
+  <meta name="description" content="Explore ALPHA Wildlife Gallery, a premium visual repository featuring high-fidelity, fine-art wildlife photography across 100+ curated animal classifications.">
+  
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <style>
+    :root {
+      --bg-primary: #000000;
+      --bg-secondary: #09090b;
+      --text-primary: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --border-color: rgba(39, 39, 42, 0.6);
+      --glass-bg: rgba(9, 9, 11, 0.45);
+      --glass-blur: blur(20px);
+      --card-shadow: rgba(0, 0, 0, 0.6);
+    }
+
+    .light-theme {
+      --bg-primary: #fafafa;
+      --bg-secondary: #ffffff;
+      --text-primary: #09090b;
+      --text-secondary: #52525b;
+      --border-color: rgba(228, 228, 231, 0.8);
+      --glass-bg: rgba(255, 255, 255, 0.65);
+      --glass-blur: blur(18px);
+      --card-shadow: rgba(0, 0, 0, 0.04);
+    }
+
+    /* Base DOM Structural Standardizations */
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-primary);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+    }
+
+    /* ================= MODERN PREMIUM UI COMPONENT DESIGN MATRIX ================= */
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border-color: var(--border-color);
+    }
+
+    .navigation-bar {
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border-color: var(--border-color);
+    }
+
+    .brand-text {
+      color: var(--text-primary);
+    }
+
+    .content-title {
+      color: var(--text-primary);
+    }
+
+    .control-button {
+      border-color: var(--border-color);
+      background: var(--glass-bg);
+      color: var(--text-primary);
+    }
+    .control-button:hover {
+      border-color: #10b981;
+      color: #10b981;
+    }
+
+    .footer-panel {
+      background-color: var(--bg-secondary);
+      border-color: var(--border-color);
+    }
+
+    /* ================= NATIVE HIGH-PERFORMANCE MASONRY GRID SYSTEM ================= */
+    .masonry-container {
+      column-count: 1;
+    }
+    @media (min-width: 640px) { .masonry-container { column-count: 2; } }
+    @media (min-width: 768px) { .masonry-container { column-count: 3; } }
+    @media (min-width: 1024px) { .masonry-container { column-count: 4; } }
+
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    /* Custom Scrollbar Interface Layout Engine */
+    .scrollbar-hidden::-webkit-scrollbar {
+      display: none;
+    }
+    .scrollbar-hidden {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #10b981;
+    }
+
+    /* Horizontal Filters Selection Chip Styling Elements */
+    .filter-chip {
+      background: var(--glass-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+    }
+    .filter-chip:hover {
+      border-color: rgba(16, 185, 129, 0.5);
+      color: var(--text-primary);
+    }
+    .filter-chip.active {
+      background: #10b981 !important;
+      color: #ffffff !important;
+      border-color: #10b981 !important;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+    }
+
+    /* ================= TRANSITIONS AND SYSTEM ANIMATIONS MAP ================= */
+    .hover-lift {
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+    .hover-lift:hover {
+      transform: translateY(-4px);
+      border-color: rgba(16, 185, 129, 0.4);
+      box-shadow: 0 12px 30px var(--card-shadow);
+    }
+
+    @keyframes subtleZoom {
+      0% { transform: scale(1.03); }
+      50% { transform: scale(1.06); }
+      100% { transform: scale(1.03); }
+    }
+    .animate-subtle-zoom {
+      animation: subtleZoom 25s infinite ease-in-out;
+    }
+
+    /* Scroll Animation Engine Base Targets */
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .scroll-reveal.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="dark-theme transition-colors duration-500 font-sans antialiased">
+
+  <nav class="sticky top-0 z-50 w-full navigation-bar border-b transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="p-2 bg-gradient-to-tr from-amber-500 to-emerald-600 rounded-xl shadow-md group-hover:rotate-6 transition-transform duration-300">
+          <i data-lucide="aperture" class="w-6 h-6 text-white"></i>
+        </div>
+        <span class="text-2xl font-black tracking-tighter uppercase brand-text">
+          ALPHA<span class="text-emerald-500 font-light">Wildlife</span>
+        </span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-8 text-sm font-semibold tracking-wide uppercase">
+        <a href="#hero" class="hover:text-emerald-500 transition-colors">Home</a>
+        <a href="#about" class="hover:text-emerald-500 transition-colors">About</a>
+        <a href="#categories" class="hover:text-emerald-500 transition-colors">Taxonomies</a>
+        <a href="#gallery" class="hover:text-emerald-500 transition-colors">Matrix Grid</a>
+        <a href="#contact" class="hover:text-emerald-500 transition-colors">Contact</a>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <button id="themeToggle" class="p-2.5 rounded-xl border control-button cursor-pointer" title="Toggle Theme Matrix">
+          <i data-lucide="moon" id="themeIcon" class="w-5 h-5"></i>
+        </button>
+        <button id="mobileMenuToggle" class="p-2.5 rounded-xl border control-button md:hidden cursor-pointer">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden border-t px-4 py-6 space-y-4 md:hidden glass-panel">
+      <a href="#hero" class="block font-bold text-sm tracking-wide uppercase">Home</a>
+      <a href="#about" class="block font-bold text-sm tracking-wide uppercase">About</a>
+      <a href="#categories" class="block font-bold text-sm tracking-wide uppercase">Taxonomies</a>
+      <a href="#gallery" class="block font-bold text-sm tracking-wide uppercase">Matrix Grid</a>
+      <a href="#contact" class="block font-bold text-sm tracking-wide uppercase">Contact</a>
+    </div>
+  </nav>
+
+  <section id="hero" class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 z-0 scale-105 animate-subtle-zoom">
+      <img src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=1920&auto=format&fit=crop&q=90" alt="Apex Lion" class="w-full h-full object-cover brightness-40 dark:brightness-35">
+      <div class="absolute inset-0 bg-gradient-to-t from-[var(--bg-primary)] via-transparent to-transparent"></div>
+    </div>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-4 text-center space-y-6">
+      <span class="scroll-reveal inline-flex items-center gap-2 px-4 py-1.5 rounded-full border text-xs font-bold uppercase tracking-widest text-emerald-400 bg-emerald-500/10 border-emerald-500/30">
+        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Live Visual Repository Active
+      </span>
+      <h1 class="scroll-reveal text-5xl sm:text-7xl lg:text-8xl font-black uppercase tracking-tighter text-white leading-none">
+        CAPTURE THE <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-400">UNTAMED</span>
+      </h1>
+      <p class="scroll-reveal text-base sm:text-xl text-zinc-300 max-w-2xl mx-auto font-medium leading-relaxed">
+        Step into a high-fidelity optical exploration of Earth's biological frameworks. Experience custom uncompressed capture logs from across global ecosystems.
+      </p>
+      <div class="scroll-reveal pt-4 flex flex-wrap justify-center items-center gap-4">
+        <a href="#gallery" class="px-8 py-4 rounded-xl font-extrabold text-xs uppercase tracking-widest bg-emerald-600 hover:bg-emerald-500 text-white transition-all shadow-lg shadow-emerald-600/30 cursor-pointer">
+          Explore Matrix Grid
+        </a>
+        <a href="#about" class="px-8 py-4 rounded-xl font-extrabold text-xs uppercase tracking-widest border border-white/20 hover:border-white text-white backdrop-blur-md transition-all cursor-pointer">
+          Read Mission Strategy
+        </a>
+      </div>
+    </div>
+
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-60">
+      <span class="text-[10px] font-mono font-bold tracking-widest uppercase text-white">Scroll Down</span>
+      <div class="w-5 h-9 rounded-full border-2 border-white flex justify-center p-1">
+        <div class="w-1 h-2 bg-emerald-400 rounded-full animate-bounce"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-5 space-y-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-500 font-mono block">// SYSTEM ARCHITECTURE</span>
+        <h2 class="text-3xl sm:text-4xl font-black uppercase tracking-tight content-title">
+          DOCUMENTING LIVING BIOMES AT SCALE
+        </h2>
+        <p class="text-sm text-zinc-400 leading-relaxed font-medium">
+          ALPHA Wildlife is a dedicated, real-time photographic ecosystem designed to catalog raw macro-environmental visuals. Operating across all seven continents, our lenses focus down onto structural precision parameters.
+        </p>
+        <blockquote class="pl-4 border-l-2 border-emerald-500 italic text-sm font-medium text-zinc-300">
+          "Photography is an interpretive science mapping the delicate boundaries separating civilization from absolute primordial chaos."
+        </blockquote>
+      </div>
+      
+      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div class="glass-panel p-6 rounded-2xl border flex flex-col justify-between h-48 hover-lift">
+          <i data-lucide="camera" class="w-8 h-8 text-emerald-500"></i>
+          <div>
+            <h4 class="font-bold text-sm uppercase tracking-wide mb-1">Optical Precision</h4>
+            <p class="text-xs text-zinc-500">Full-frame medium format sensors configured to retain native raw environmental parameters.</p>
+          </div>
+        </div>
+        <div class="glass-panel p-6 rounded-2xl border flex flex-col justify-between h-48 hover-lift">
+          <i data-lucide="globe" class="w-8 h-8 text-amber-500"></i>
+          <div>
+            <h4 class="font-bold text-sm uppercase tracking-wide mb-1">Ecosystem Scopes</h4>
+            <p class="text-xs text-zinc-500">Active monitoring from sub-zero polar plateaus to dense equatorial rainforest covers.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="statsCounterGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 p-8 glass-panel border rounded-3xl text-center shadow-2xl">
+      <div>
+        <div class="text-3xl sm:text-5xl font-black text-emerald-500 tracking-tight font-mono data-count" data-target="102">0</div>
+        <p class="text-[10px] font-bold text-zinc-400 uppercase tracking-widest mt-1">Classified Taxonomies</p>
+      </div>
+      <div>
+        <div class="text-3xl sm:text-5xl font-black tracking-tight font-mono data-count" data-target="24500">0</div>
+        <p class="text-[10px] font-bold text-zinc-400 uppercase tracking-widest mt-1">High-Fidelity Captures</p>
+      </div>
+      <div>
+        <div class="text-3xl sm:text-5xl font-black tracking-tight font-mono text-amber-500 data-count" data-target="7">0</div>
+        <p class="text-[10px] font-bold text-zinc-400 uppercase tracking-widest mt-1">Global Biomes Map</p>
+      </div>
+      <div>
+        <div class="text-3xl sm:text-5xl font-black tracking-tight font-mono data-count" data-target="89100">0</div>
+        <p class="text-[10px] font-bold text-zinc-400 uppercase tracking-widest mt-1">Active File Transfers</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-zinc-950/40 border-y border-zinc-900/60 backdrop-blur-3xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-500 font-mono">// CURATED ARCHIVES</span>
+          <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">Apex Selections</h2>
+        </div>
+        <p class="text-xs text-zinc-500 max-w-xs">Highly-regarded analytical optical records pulled directly from historical discovery deployments.</p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="relative group rounded-2xl overflow-hidden aspect-4/5 border border-zinc-900 shadow-xl">
+          <img src="https://images.unsplash.com/photo-1575550959106-5a7defe28b56?w=800&auto=format&fit=crop&q=80" alt="Apex Predator" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent flex flex-col justify-end p-6">
+            <span class="text-[10px] uppercase font-bold text-emerald-400 font-mono tracking-widest">Panthera Leo</span>
+            <h4 class="text-lg font-black uppercase text-white">Savannah Overlord Sequence</h4>
+          </div>
+        </div>
+        <div class="relative group rounded-2xl overflow-hidden aspect-4/5 border border-zinc-900 shadow-xl">
+          <img src="https://images.unsplash.com/photo-1547721064-da6cfb341d50?w=800&auto=format&fit=crop&q=80" alt="Elephant Portrait" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent flex flex-col justify-end p-6">
+            <span class="text-[10px] uppercase font-bold text-emerald-400 font-mono tracking-widest">Loxodonta Africana</span>
+            <h4 class="text-lg font-black uppercase text-white">Monolithic Sentinel Tracking</h4>
+          </div>
+        </div>
+        <div class="relative group rounded-2xl overflow-hidden aspect-4/5 border border-zinc-900 shadow-xl">
+          <img src="https://images.unsplash.com/photo-1470240731273-7821a6eeb6bd?w=800&auto=format&fit=crop&q=80" alt="Bengal Tiger" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent flex flex-col justify-end p-6">
+            <span class="text-[10px] uppercase font-bold text-emerald-400 font-mono tracking-widest">Panthera Tigris</span>
+            <h4 class="text-lg font-black uppercase text-white">Shadow Jungle Predator Capture</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="categories" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+    <div>
+      <span class="text-xs font-bold uppercase tracking-widest text-emerald-500 font-mono block">// ENVIRONMENTAL TAXONOMIES MATRIX</span>
+      <h2 class="text-3xl font-black uppercase tracking-tight content-title">102 Integrated Theme Classes</h2>
+      <p class="text-xs text-zinc-500 mt-1">Surgically grouped ecosystems mapped across dynamic client arrays.</p>
+    </div>
+
+    <div id="categoryHorizontalTray" class="flex items-center gap-2 overflow-x-auto pb-4 scrollbar-hidden">
+      <button class="filter-chip active uppercase tracking-wider text-xs font-bold px-5 py-2.5 rounded-xl cursor-pointer transition shrink-0" data-filter="All">
+        All Channels
+      </button>
+    </div>
+  </section>
+
+  <section id="gallery" class="pb-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    
+    <div class="flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between p-4 glass-panel border rounded-2xl shadow-xl">
+      <div class="flex-1 flex items-center bg-zinc-900/40 dark:bg-black/40 border rounded-xl px-3.5 py-2.5 focus-within:border-emerald-500/70 transition-all">
+        <i data-lucide="search" class="text-zinc-500 shrink-0 w-4 h-4"></i>
+        <input type="text" id="gallerySearchInput" placeholder="Filter active matrix grid by name, species or metadata tags..." class="w-full bg-transparent px-3 text-xs text-[var(--text-primary)] focus:outline-none placeholder-zinc-500">
+      </div>
+      
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="flex items-center gap-2 bg-zinc-900/40 dark:bg-black/40 border px-3.5 py-2.5 rounded-xl text-xs">
+          <i data-lucide="sliders-horizontal" class="text-zinc-500 w-3.5 h-3.5"></i>
+          <select id="gallerySortOrder" class="bg-transparent text-[var(--text-primary)] focus:outline-none font-bold cursor-pointer pr-4">
+            <option value="default" class="bg-[var(--bg-primary)] text-[var(--text-primary)]">Sequential Matrix</option>
+            <option value="views" class="bg-[var(--bg-primary)] text-[var(--text-primary)]">High Visibility Flux</option>
+            <option value="downloads" class="bg-[var(--bg-primary)] text-[var(--text-primary)]">High Resource Allocation</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div id="masonryGridPipeline" class="masonry-container gap-4"></div>
+
+    <div id="emptyPipelineNode" class="hidden text-center py-24 border border-dashed rounded-3xl glass-panel">
+      <i data-lucide="binary" class="w-8 h-8 mx-auto text-zinc-600 mb-2"></i>
+      <p class="text-xs text-zinc-500 font-mono">No matching real-time data signals match your filter parameters.</p>
+    </div>
+
+    <div id="infiniteScrollMarker" class="w-full h-8 flex items-center justify-center pt-4">
+      <div class="w-2 h-2 bg-emerald-500 rounded-full animate-ping opacity-70"></div>
+    </div>
+  </section>
+
+  <section id="contact" class="py-24 border-t max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <div class="lg:col-span-4 space-y-4">
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-500 font-mono block">// COMMS TELEMETRY REGISTER</span>
+        <h2 class="text-3xl font-black uppercase tracking-tight content-title">Connect Infrastructure</h2>
+        <p class="text-xs text-zinc-500 leading-relaxed font-medium">
+          Request spatial licensing clearings, raw medium-format storage access packs, or arrange custom conservation landscape photo deployment schedules globally.
+        </p>
+        <div class="space-y-2 pt-4 text-xs font-mono">
+          <div class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-emerald-500"></i> communications@alphawildlife.net</div>
+          <div class="flex items-center gap-2"><i data-lucide="terminal" class="w-4 h-4 text-amber-500"></i> terminal.node.alpha:9000</div>
+        </div>
+      </div>
+
+      <form id="contactFormPipeline" class="lg:col-span-8 p-8 glass-panel border rounded-3xl grid grid-cols-1 sm:grid-cols-2 gap-6 shadow-2xl relative overflow-hidden">
+        <div class="space-y-1.5">
+          <label class="text-[10px] font-bold text-zinc-400 uppercase tracking-widest font-mono">Operator Identity</label>
+          <input type="text" required placeholder="E.g., Dr. Aris Thorne" class="w-full bg-zinc-900/40 border rounded-xl px-4 py-3 text-xs focus:border-emerald-500 focus:outline-none">
+        </div>
+        <div class="space-y-1.5">
+          <label class="text-[10px] font-bold text-zinc-400 uppercase tracking-widest font-mono">Network Core Mail</label>
+          <input type="email" required placeholder="operator@domain.xyz" class="w-full bg-zinc-900/40 border rounded-xl px-4 py-3 text-xs focus:border-emerald-500 focus:outline-none">
+        </div>
+        <div class="sm:col-span-2 space-y-1.5">
+          <label class="text-[10px] font-bold text-zinc-400 uppercase tracking-widest font-mono">Context Telemetry Message Body</label>
+          <textarea rows="4" required placeholder="Outline explicit image matrix clearing requirements..." class="w-full bg-zinc-900/40 border rounded-xl px-4 py-3 text-xs focus:border-emerald-500 focus:outline-none resize-none"></textarea>
+        </div>
+        <div class="sm:col-span-2 text-right">
+          <button type="submit" class="px-8 py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold uppercase tracking-widest rounded-xl transition-all shadow-md shadow-emerald-600/20 cursor-pointer w-full sm:w-auto">
+            Dispatch Signals Pack
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <div id="lightboxOverlay" class="fixed inset-0 z-50 flex flex-col justify-between items-center bg-black/98 backdrop-blur-xl select-none opacity-0 pointer-events-none transition-opacity duration-300">
+    
+    <div class="w-full px-4 sm:px-8 h-20 flex justify-between items-center z-10 border-b border-zinc-900 bg-black/40">
+      <div class="flex flex-col">
+        <span id="lightboxTitle" class="text-sm font-black uppercase text-white tracking-wide">Image Node</span>
+        <span id="lightboxMeta" class="text-[10px] font-mono text-zinc-500">Uncompressed Capture Sequence</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="lightboxZoomButton" class="p-2.5 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white rounded-xl transition cursor-pointer" title="Zoom Node Transformation">
+          <i data-lucide="zoom-in" id="zoomIcon" class="w-4 h-4"></i>
+        </button>
+        <button id="lightboxCloseButton" class="p-2.5 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-rose-400 rounded-xl transition cursor-pointer" title="Disconnect Matrix Viewer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="flex-grow w-full h-[65vh] flex items-center justify-center p-4 overflow-hidden relative">
+      <div id="lightboxViewport" class="transition-transform duration-300 ease-out origin-center cursor-zoom-in">
+        <img id="lightboxMainImage" src="" alt="" class="max-w-full max-h-[65vh] object-contain rounded-xl shadow-2xl border border-zinc-900">
+      </div>
+    </div>
+
+    <div class="w-full max-w-4xl px-4 mb-6 z-10">
+      <div class="glass-panel p-4 rounded-2xl border flex flex-wrap items-center justify-between gap-4 shadow-2xl">
+        <div class="flex items-center gap-4 text-xs font-mono text-zinc-400">
+          <span class="flex items-center gap-1"><i data-lucide="eye" class="w-3.5 h-3.5 text-zinc-500"></i> <span id="lightboxViews">0</span></span>
+          <span class="flex items-center gap-1"><i data-lucide="download" class="w-3.5 h-3.5 text-zinc-500"></i> <span id="lightboxDownloads">0</span></span>
+        </div>
+        
+        <div class="flex items-center gap-2">
+          <button id="lightboxLikeButton" class="px-4 py-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 rounded-xl transition flex items-center gap-2 text-xs font-bold cursor-pointer">
+            <i data-lucide="heart" class="w-4 h-4"></i> Like
+          </button>
+          <button id="lightboxShareButton" class="px-4 py-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 rounded-xl transition flex items-center gap-2 text-xs font-bold cursor-pointer">
+            <i data-lucide="share-2" class="w-4 h-4"></i> Share
+          </button>
+          <button id="lightboxDownloadAction" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl transition flex items-center gap-2 text-xs font-black uppercase tracking-wider cursor-pointer">
+            <i data-lucide="download-cloud" class="w-4 h-4"></i> Acquire Asset
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="border-t text-xs transition-colors duration-500 footer-panel">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 md:grid-cols-4 gap-12">
+      <div class="space-y-4">
+        <div class="flex items-center gap-2.5">
+          <div class="p-1.5 bg-gradient-to-tr from-amber-500 to-emerald-600 rounded-lg">
+            <i data-lucide="aperture" class="w-4 h-4 text-white"></i>
+          </div>
+          <span class="text-base font-black uppercase tracking-tight text-[var(--text-primary)]">ALPHA Wildlife</span>
+        </div>
+        <p class="text-xs text-zinc-500 leading-relaxed font-medium">
+          Fine-art uncompressed exploration vectors capturing the complex biological architecture of native global wildlife formations.
+        </p>
+      </div>
+
+      <div>
+        <h5 class="text-zinc-400 font-extrabold uppercase tracking-widest text-[10px] mb-4">Infrastructure Paths</h5>
+        <ul class="space-y-2.5 font-bold text-zinc-500">
+          <li><a href="#hero" class="hover:text-emerald-500 transition-colors">Hero Scope</a></li>
+          <li><a href="#about" class="hover:text-emerald-500 transition-colors">Mission Core</a></li>
+          <li><a href="#categories" class="hover:text-emerald-500 transition-colors">Taxonomies Matrix</a></li>
+          <li><a href="#gallery" class="hover:text-emerald-500 transition-colors">Asset Pipeline Grid</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5 class="text-zinc-400 font-extrabold uppercase tracking-widest text-[10px] mb-4">Boundary Protocols</h5>
+        <ul class="space-y-2.5 font-bold text-zinc-500">
+          <li><a href="#" class="hover:text-emerald-500 transition-colors">Metadata Policy</a></li>
+          <li><a href="#" class="hover:text-emerald-500 transition-colors">Licensing Parameters</a></li>
+          <li><a href="#" class="hover:text-emerald-500 transition-colors">Terms of Operations</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5 class="text-zinc-400 font-extrabold uppercase tracking-widest text-[10px] mb-4">Security Access Nodes</h5>
+        <div class="flex gap-2">
+          <a href="#" class="p-2.5 bg-zinc-900/40 border rounded-xl hover:border-emerald-500/50 transition-colors"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+          <a href="#" class="p-2.5 bg-zinc-900/40 border rounded-xl hover:border-emerald-500/50 transition-colors"><i data-lucide="github" class="w-4 h-4"></i></a>
+          <a href="#" class="p-2.5 bg-zinc-900/40 border rounded-xl hover:border-emerald-500/50 transition-colors"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t py-6 text-center text-[10px] font-mono text-zinc-600 border-zinc-900/60">
+      &copy; 2026 ALPHA WILDLIFE PHOTOGRAPHY EXTENSION NODE. SYSTEM ACCESS AND CORE PARAMS SECURED.
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * =========================================================================
+     * ALPHA WILDLIFE GALLERY CORESCRIPT INTEGRATION TRACE LAYER
+     * =========================================================================
+     */
+
+    // 1. COMPREHENSIVE DEFINITIVE 102 TAXONOMY PATTERNS ARRAY
+    const WILDLIFE_THEMES = [
+      "Lions", "Tigers", "Leopards", "Cheetahs", "Elephants", "Rhinos", "Hippos", "Gorillas", 
+      "Chimpanzees", "Orangutans", "Wolves", "Foxes", "Bears", "Deer", "Moose", "Zebras", 
+      "Giraffes", "Crocodiles", "Alligators", "Snakes", "Eagles", "Hawks", "Owls", "Parrots", 
+      "Flamingos", "Penguins", "Dolphins", "Whales", "Sharks", "Sea Turtles", "Butterflies", 
+      "Dragonflies", "Frogs", "Toads", "Kangaroos", "Koalas", "Pandas", "Red Pandas", "Camels", 
+      "Bison", "Antelopes", "Wild Horses", "Arctic Foxes", "Snow Leopards", "Polar Bears", 
+      "Sea Otters", "Walruses", "Seals", "Meerkats", "Lemurs", "Sloths", "Jaguars", "Cougars", 
+      "Lynxes", "Caracals", "Servals", "Hyenas", "Jackals", "African Wild Dogs", "Warthogs", 
+      "Baboons", "Gibbons", "Macaws", "Toucans", "Hornbills", "Kingfishers", "Herons", "Storks", 
+      "Cranes", "Swans", "Falcons", "Vultures", "Iguanas", "Chameleons", "Geckos", "Komodo Dragons", 
+      "Gila Monsters", "Pythons", "Cobras", "Vipers", "Salamanders", "Newts", "Tree Frogs", 
+      "Bullfrogs", "Platypuses", "Wallabies", "Wombats", "Tasmanian Devils", "Echidnas", "Quokkas", 
+      "Tapirs", "Capybaras", "Anteaters", "Armadillos", "Porcupines", "Beavers", "Otters", 
+      "Badgers", "Wolverines", "Sables", "Martens", "Puffins"
+    ];
+
+    // 2. STABLE HIGH-DENSITY MAPPED UNSPLASH IMAGE SIGNATURE REFERENCE IDs
+    const IMAGE_TOKEN_REGISTRY = [
+      "photo-1546182990-dffeafbe841d", "photo-1470240731273-7821a6eeb6bd", "photo-1456926631375-92c8ce872def",
+      "photo-1517849845537-4d257902454a", "photo-1547721064-da6cfb341d50", "photo-1534447677768-be436bb09401",
+      "photo-1516426122078-c23e76319801", "photo-1540555700478-4be289fbecef", "photo-1454177640534-7f35009bf016",
+      "photo-1572449043416-55f4685c9bb7", "photo-1590420485404-f86d22b8ab18", "photo-1470770841072-f978cf4d019e",
+      "photo-1530595467537-0b5996c41f2d", "photo-1484406566174-9da000fda645", "photo-1549488344-1f9b8d2bd1f3",
+      "photo-1526049615307-e8b347f754e3", "photo-1545128485-c400e7702796", "photo-1602491453631-e2a5ad90a131",
+      "photo-1564349683136-77e08dba1ef7", "photo-1629814241314-36940fbde19d", "photo-1615551043360-33de8b5f410c",
+      "photo-1506220926022-cc5c17ab7fea", "photo-1501555088652-021faa106b9b", "photo-1522850959074-b7705f1d6547"
+    ];
+
+    let photoDatabaseMatrix = [];
+    let activeTargetChannel = "All";
+    let dynamicSearchFilterQuery = "";
+    let currentMatrixSortingSequence = "default";
+    let sequentialStreamItemsLimit = 16;
+    let currentLightboxNodeInstance = null;
+    let viewportsZoomFactorToggle = false;
+
+    let operationalFavoritesCache = JSON.parse(localStorage.getItem("alpha_favs")) || [];
+
+    document.addEventListener("DOMContentLoaded", () => {
+      buildSyntheticMediaCollection();
+      renderEcosystemTaxonomiesTray();
+      executeRenderingPipeline();
+      initializeSystemScrollIntersections();
+      registerApplicationControlTriggers();
+    });
+
+    function buildSyntheticMediaCollection() {
+      let globalIncrementIdx = 1;
+      WILDLIFE_THEMES.forEach((themeString, arrayPositionIdx) => {
+        const assignedToken = IMAGE_TOKEN_REGISTRY[arrayPositionIdx % IMAGE_TOKEN_REGISTRY.length];
+        const randomizedViewsFlux = Math.floor(Math.random() * 8500) + 400;
+        const calculatedDownloadsAlloc = Math.floor(randomizedViewsFlux * (Math.random() * 0.35 + 0.1));
+        
+        photoDatabaseMatrix.push({
+          id: `alpha-node-${globalIncrementIdx}`,
+          title: `${themeString} Environment Sequence Capture`,
+          species: themeString,
+          views: randomizedViewsFlux,
+          downloads: calculatedDownloadsAlloc,
+          resolution: globalIncrementIdx % 2 === 0 ? "3840 × 2160" : "6000 × 4000",
+          tagSequence: [themeString.toLowerCase(), "alpha", "wildlife", "raw-asset"],
+          resourceURL: `https://images.unsplash.com/${assignedToken}?w=1400&auto=format&fit=crop&q=85`,
+          previewThumbnail: `https://images.unsplash.com/${assignedToken}?w=500&auto=format&fit=crop&q=75`
+        });
+        globalIncrementIdx++;
+      });
+    }
+
+    function renderEcosystemTaxonomiesTray() {
+      const targetHorizontalContainer = document.getElementById("categoryHorizontalTray");
+      WILDLIFE_THEMES.forEach(themeLabel => {
+        const chipNodeElement = document.createElement("button");
+        chipNodeElement.className = "filter-chip uppercase tracking-wider text-xs font-bold px-4 py-2 rounded-xl cursor-pointer transition shrink-0";
+        chipNodeElement.textContent = themeLabel;
+        chipNodeElement.setAttribute("data-filter", themeLabel);
+        targetHorizontalContainer.appendChild(chipNodeElement);
+      });
+    }
+
+    function executeRenderingPipeline() {
+      const targetMasonryWrapper = document.getElementById("masonryGridPipeline");
+      const emptyPipelineAlertNode = document.getElementById("emptyPipelineNode");
+      
+      let computationalResultMatrix = photoDatabaseMatrix.filter(itemNode => {
+        const structureCategoryMatch = (activeTargetChannel === "All" || itemNode.species === activeTargetChannel);
+        const textSearchQuerySanitized = dynamicSearchFilterQuery.toLowerCase().trim();
+        const sequenceQueryMatch = textSearchQuerySanitized === "" || 
+          itemNode.title.toLowerCase().includes(textSearchQuerySanitized) ||
+          itemNode.species.toLowerCase().includes(textSearchQuerySanitized);
+        return structureCategoryMatch && sequenceQueryMatch;
+      });
+
+      if (currentMatrixSortingSequence === "views") {
+        computationalResultMatrix.sort((alpha, beta) => beta.views - alpha.views);
+      } else if (currentMatrixSortingSequence === "downloads") {
+        computationalResultMatrix.sort((alpha, beta) => beta.downloads - alpha.downloads);
+      }
+
+      const visibleSegmentMatrix = computationalResultMatrix.slice(0, sequentialStreamItemsLimit);
+      targetMasonryWrapper.innerHTML = "";
+      
+      if (visibleSegmentMatrix.length === 0) {
+        emptyPipelineAlertNode.classList.remove("hidden");
+        return;
+      }
+      emptyPipelineAlertNode.classList.add("hidden");
+
+      visibleSegmentMatrix.forEach(photoRecord => {
+        const isCurrentlyLiked = operationalFavoritesCache.includes(photoRecord.id);
+        const gridItemElementWrapper = document.createElement("div");
+        gridItemElementWrapper.className = "masonry-item relative group overflow-hidden rounded-2xl glass-panel border shadow-md hover-lift cursor-zoom-in";
+        gridItemElementWrapper.setAttribute("data-id", photoRecord.id);
+        
+        gridItemElementWrapper.innerHTML = `
+          <img src="${photoRecord.previewThumbnail}" alt="${photoRecord.title}" class="w-full h-auto object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-300" loading="lazy">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col justify-between p-4">
+            <div class="flex justify-between items-center w-full">
+              <span class="text-[9px] font-mono tracking-widest uppercase bg-black/60 backdrop-blur-md text-emerald-400 px-2 py-0.5 rounded-md border border-zinc-800">${photoRecord.species}</span>
+              <button class="gallery-like-trigger p-1.5 bg-black/60 backdrop-blur-md rounded-lg text-zinc-400 hover:text-rose-500 transition-colors" data-id="${photoRecord.id}">
+                <i data-lucide="heart" class="w-4 h-4 ${isCurrentlyLiked ? 'text-rose-600 fill-rose-600' : ''}"></i>
+              </button>
+            </div>
+            <div class="space-y-1.5">
+              <h4 class="text-xs font-bold text-white uppercase tracking-wide truncate">${photoRecord.title}</h4>
+              <div class="flex justify-between items-center text-[10px] font-mono text-zinc-400">
+                <span>${photoRecord.resolution}</span>
+                <div class="flex items-center gap-1.5"><i data-lucide="eye" class="w-3 h-3"></i> ${photoRecord.views}</div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        gridItemElementWrapper.addEventListener("click", (evt) => {
+          if (evt.target.closest('.gallery-like-trigger')) {
+            evt.stopPropagation();
+            executeLikeStateToggle(photoRecord.id, evt.target.closest('.gallery-like-trigger'));
+            return;
+          }
+          instantiateLightboxInterface(photoRecord);
+        });
+
+        targetMasonryWrapper.appendChild(gridItemElementWrapper);
+      });
+
+      lucide.createIcons();
+    }
+
+    function executeLikeStateToggle(nodeIdIdentifier, buttonNodeTarget) {
+      if (operationalFavoritesCache.includes(nodeIdIdentifier)) {
+        operationalFavoritesCache = operationalFavoritesCache.filter(element => element !== nodeIdIdentifier);
+      } else {
+        operationalFavoritesCache.push(nodeIdIdentifier);
+      }
+      localStorage.setItem("alpha_favs", JSON.stringify(operationalFavoritesCache));
+      
+      const targetHeartIcon = buttonNodeTarget.querySelector("i");
+      if(targetHeartIcon) {
+        if(operationalFavoritesCache.includes(nodeIdIdentifier)) {
+          targetHeartIcon.classList.add("text-rose-600", "fill-rose-600");
+        } else {
+          targetHeartIcon.classList.remove("text-rose-600", "fill-rose-600");
+        }
+      }
+    }
+
+    function instantiateLightboxInterface(photoObjectRecord) {
+      currentLightboxNodeInstance = photoObjectRecord;
+      viewportsZoomFactorToggle = false;
+      
+      const lightboxElementOverlay = document.getElementById("lightboxOverlay");
+      const viewportImageNode = document.getElementById("lightboxMainImage");
+      const scaleViewportNode = document.getElementById("lightboxViewport");
+      const zoomVisualIcon = document.getElementById("zoomIcon");
+
+      document.getElementById("lightboxTitle").textContent = photoObjectRecord.title;
+      document.getElementById("lightboxMeta").textContent = `Ecosystem taxonomy: ${photoObjectRecord.species} | Dimensional Plane: ${photoObjectRecord.resolution}`;
+      document.getElementById("lightboxViews").textContent = photoObjectRecord.views.toLocaleString();
+      document.getElementById("lightboxDownloads").textContent = photoObjectRecord.downloads.toLocaleString();
+      
+      viewportImageNode.src = photoObjectRecord.resourceURL;
+      scaleViewportNode.style.transform = "scale(1)";
+      zoomVisualIcon.setAttribute("data-lucide", "zoom-in");
+      
+      const actionLikeButton = document.getElementById("lightboxLikeButton");
+      if (operationalFavoritesCache.includes(photoObjectRecord.id)) {
+        actionLikeButton.innerHTML = `<i data-lucide="heart" class="w-4 h-4 text-rose-600 fill-rose-600"></i> Saved`;
+      } else {
+        actionLikeButton.innerHTML = `<i data-lucide="heart" class="w-4 h-4"></i> Like`;
+      }
+
+      lightboxElementOverlay.classList.remove("pointer-events-none", "opacity-0");
+      lightboxElementOverlay.classList.add("pointer-events-auto", "opacity-100");
+      document.body.style.overflow = "hidden";
+      lucide.createIcons();
+    }
+
+    function terminateLightboxSession() {
+      const lightboxElementOverlay = document.getElementById("lightboxOverlay");
+      lightboxElementOverlay.classList.add("pointer-events-none", "opacity-0");
+      lightboxElementOverlay.classList.remove("pointer-events-auto", "opacity-100");
+      document.body.style.overflow = "";
+      currentLightboxNodeInstance = null;
+    }
+
+    function registerApplicationControlTriggers() {
+      const themeToggleTrigger = document.getElementById("themeToggle");
+      themeToggleTrigger.addEventListener("click", () => {
+        const documentBodyElement = document.body;
+        const targetIconVector = document.getElementById("themeIcon");
+        
+        if (documentBodyElement.classList.contains("dark-theme")) {
+          documentBodyElement.classList.remove("dark-theme");
+          documentBodyElement.classList.add("light-theme");
+          targetIconVector.setAttribute("data-lucide", "sun");
+        } else {
+          documentBodyElement.classList.remove("light-theme");
+          documentBodyElement.classList.add("dark-theme");
+          targetIconVector.setAttribute("data-lucide", "moon");
+        }
+        lucide.createIcons();
+      });
+
+      document.getElementById("mobileMenuToggle").addEventListener("click", () => {
+        const mobilePanelNode = document.getElementById("mobileMenu");
+        mobilePanelNode.classList.toggle("hidden");
+      });
+
+      document.getElementById("categoryHorizontalTray").addEventListener("click", (evt) => {
+        const clickTargetChip = evt.target.closest("[data-filter]");
+        if (!clickTargetChip) return;
+        
+        document.querySelectorAll("[data-filter]").forEach(chip => chip.classList.remove("active"));
+        clickTargetChip.classList.add("active");
+        
+        activeTargetChannel = clickTargetChip.getAttribute("data-filter");
+        sequentialStreamItemsLimit = 16; 
+        executeRenderingPipeline();
+      });
+
+      document.getElementById("gallerySearchInput").addEventListener("input", (evt) => {
+        dynamicSearchFilterQuery = evt.target.value;
+        sequentialStreamItemsLimit = 16;
+        executeRenderingPipeline();
+      });
+
+      document.getElementById("gallerySortOrder").addEventListener("change", (evt) => {
+        currentMatrixSortingSequence = evt.target.value;
+        executeRenderingPipeline();
+      });
+
+      document.getElementById("lightboxCloseButton").addEventListener("click", terminateLightboxSession);
+      
+      document.getElementById("lightboxZoomButton").addEventListener("click", () => {
+        viewportsZoomFactorToggle = !viewportsZoomFactorToggle;
+        const elementViewportScale = document.getElementById("lightboxViewport");
+        const iconStateVector = document.getElementById("zoomIcon");
+        
+        if (viewportsZoomFactorToggle) {
+          elementViewportScale.style.transform = "scale(1.7)";
+          elementViewportScale.classList.remove("cursor-zoom-in");
+          elementViewportScale.classList.add("cursor-zoom-out");
+          iconStateVector.setAttribute("data-lucide", "zoom-out");
+        } else {
+          elementViewportScale.style.transform = "scale(1)";
+          elementViewportScale.classList.remove("cursor-zoom-out");
+          elementViewportScale.classList.add("cursor-zoom-in");
+          iconStateVector.setAttribute("data-lucide", "zoom-in");
+        }
+        lucide.createIcons();
+      });
+
+      document.getElementById("lightboxLikeButton").addEventListener("click", (evt) => {
+        if (!currentLightboxNodeInstance) return;
+        executeLikeStateToggle(currentLightboxNodeInstance.id, evt.currentTarget);
+        instantiateLightboxInterface(currentLightboxNodeInstance);
+        executeRenderingPipeline();
+      });
+
+      document.getElementById("lightboxShareButton").addEventListener("click", () => {
+        if (!currentLightboxNodeInstance) return;
+        const fictitiousPublicTokenURL = `${window.location.origin}/?asset=${currentLightboxNodeInstance.id}`;
+        navigator.clipboard.writeText(fictitiousPublicTokenURL).then(() => {
+          alert("Spatial telemetry matrix deep-link shared copy sequence complete.");
+        });
+      });
+
+      document.getElementById("lightboxDownloadAction").addEventListener("click", () => {
+        if (!currentLightboxNodeInstance) return;
+        currentLightboxNodeInstance.downloads++;
+        document.getElementById("lightboxDownloads").textContent = currentLightboxNodeInstance.downloads.toLocaleString();
+        
+        const virtualAllocationLink = document.createElement("a");
+        virtualAllocationLink.href = currentLightboxNodeInstance.resourceURL;
+        virtualAllocationLink.download = `ALPHA-CAPTURE-${currentLightboxNodeInstance.species.toUpperCase()}.jpg`;
+        document.body.appendChild(virtualAllocationLink);
+        virtualAllocationLink.click();
+        document.body.removeChild(virtualAllocationLink);
+        executeRenderingPipeline();
+      });
+
+      document.getElementById("contactFormPipeline").addEventListener("submit", (evt) => {
+        evt.preventDefault();
+        alert("Communications telemetry channel synchronized. Your tracking authorization verification signals pack dispatched successfully.");
+        evt.target.reset();
+      });
+    }
+
+    function initializeSystemScrollIntersections() {
+      const elementScrollObserver = new IntersectionObserver((monitoredEntries) => {
+        monitoredEntries.forEach(entryNode => {
+          if (entryNode.isIntersecting) {
+            entryNode.target.classList.add("revealed");
+          }
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+
+      document.querySelectorAll(".scroll-reveal").forEach(targetDOMElement => {
+        elementScrollObserver.observe(targetDOMElement);
+      });
+
+      const numericalCounterObserver = new IntersectionObserver((monitoredEntries) => {
+        monitoredEntries.forEach(entryNode => {
+          if (entryNode.isIntersecting) {
+            const structuralCounterMetrics = entryNode.target.querySelectorAll(".data-count");
+            structuralCounterMetrics.forEach(countMetricItem => {
+              const finalBoundaryTargetValue = parseInt(countMetricItem.getAttribute("data-target"));
+              let startingBasePoint = 0;
+              const processingSpeedModifier = Math.ceil(finalBoundaryTargetValue / 60);
+              
+              const incrementalTickerLoop = setInterval(() => {
+                startingBasePoint += processingSpeedModifier;
+                if (startingBasePoint >= finalBoundaryTargetValue) {
+                  countMetricItem.textContent = finalBoundaryTargetValue.toLocaleString() + "+";
+                  clearInterval(incrementalTickerLoop);
+                } else {
+                  countMetricItem.textContent = startingBasePoint.toLocaleString();
+                }
+              }, 20);
+            });
+            numericalCounterObserver.unobserve(entryNode.target);
+          }
+        });
+      }, { threshold: 0.25 });
+
+      const statsGridTargetDOM = document.getElementById("statsCounterGrid");
+      if(statsGridTargetDOM) {
+        numericalCounterObserver.observe(statsGridTargetDOM);
+      }
+
+      const streamEndIntersectionObserver = new IntersectionObserver((monitoredEntries) => {
+        monitoredEntries.forEach(entryNode => {
+          if (entryNode.isIntersecting && photoDatabaseMatrix.length > 0) {
+            if (sequentialStreamItemsLimit < photoDatabaseMatrix.length) {
+              sequentialStreamItemsLimit += 12;
+              executeRenderingPipeline();
+            }
+          }
+        });
+      }, { rootMargin: "120px" });
+
+      const infiniteMarkerTargetElement = document.getElementById("infiniteScrollMarker");
+      if(infiniteMarkerTargetElement) {
+        streamEndIntersectionObserver.observe(infiniteMarkerTargetElement);
+      }
+    }
+  </script>
+</body>
+</html>
